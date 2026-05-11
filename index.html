@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prova 1 — Metodologia da Pesquisa e Bioestatística II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #faf8f5;
+    color: #2d2a26;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(180deg, #f5efe6 0%, #faf8f5 100%);
+  }
+  .hero .tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #8b7355;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 200;
+    letter-spacing: -0.02em;
+    color: #2d2a26;
+    max-width: 800px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: #8b7355;
+  }
+  .hero p {
+    font-size: 1rem;
+    color: #6b6258;
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .divider {
+    width: 1px;
+    height: 60px;
+    background: #d4c4a8;
+    margin: 40px auto 0;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .question {
+    margin: 80px 0;
+    padding-top: 40px;
+    border-top: 1px solid #e8e0d3;
+  }
+  .question:first-of-type { border-top: none; }
+  .q-number {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #a89376;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .q-title {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #2d2a26;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .q-statement {
+    background: #fff;
+    border-left: 2px solid #c9b48e;
+    padding: 22px 28px;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: #4a443d;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+  .q-statement strong { font-weight: 500; color: #2d2a26; }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #fff;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .data-table th, .data-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border: 1px solid #ede5d6;
+  }
+  .data-table th {
+    background: #f5efe6;
+    font-weight: 500;
+    color: #2d2a26;
+    letter-spacing: 0.02em;
+  }
+  .data-table td { color: #4a443d; }
+  .solution {
+    margin-top: 32px;
+  }
+  .sol-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #a89376;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .sol-step {
+    margin: 16px 0;
+    padding-left: 20px;
+    border-left: 1px solid #e8e0d3;
+  }
+  .sol-step h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #2d2a26;
+    margin-bottom: 8px;
+  }
+  .sol-step p {
+    font-size: 0.92rem;
+    color: #5a544c;
+    margin-bottom: 6px;
+  }
+  .formula {
+    display: block;
+    background: #f5efe6;
+    padding: 14px 20px;
+    margin: 12px 0;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: #2d2a26;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    overflow-x: auto;
+  }
+  .result {
+    margin-top: 28px;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, #f5efe6 0%, #ebe1ce 100%);
+    border-radius: 6px;
+    text-align: left;
+  }
+  .result-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #8b7355;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .result-value {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #2d2a26;
+    letter-spacing: -0.01em;
+  }
+  .result-value span {
+    color: #8b7355;
+    font-weight: 500;
+  }
+  .result-note {
+    font-size: 0.85rem;
+    color: #6b6258;
+    margin-top: 8px;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .q-title { font-size: 1.3rem; }
+    .formula { font-size: 0.85rem; }
+  }
+  footer {
+    text-align: center;
+    padding: 60px 24px 40px;
+    color: #a89376;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 300;
+    border-top: 1px solid #e8e0d3;
+    margin-top: 80px;
+  }
+  sup { font-size: 0.7em; }
+  sub { font-size: 0.7em; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="tag">Prova 01 · Resolução Completa</div>
+  <h1>Metodologia da Pesquisa <em>e Bioestatística II</em></h1>
+  <p>Dez questões resolvidas passo a passo — com fórmulas, cálculos e interpretação dos resultados.</p>
+  <div class="divider"></div>
+</section>
+
+<div class="container">
+
+<!-- Q1 -->
+<section class="question">
+  <div class="q-number">Questão 01</div>
+  <h2 class="q-title">Correlação Linear entre CLIA e ELISA</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Considerando os dados de determinação de progesterona sérica medidos por duas metodologias (ELISA e CLIA) durante um ciclo estral em vacas Nelore, qual é o <strong>coeficiente de correlação linear (r)</strong> entre as duas técnicas?
+  </div>
+  <table class="data-table">
+    <tr><th>ELISA (x)</th><td>1</td><td>3,5</td><td>5,5</td><td>10</td><td>13</td><td>15,5</td></tr>
+    <tr><th>CLIA (y)</th><td>1</td><td>3</td><td>4,5</td><td>9</td><td>10</td><td>12</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Somatórios</h4>
+      <p>n = 6; Σx = 48,5; Σy = 39,5; Σxy = 442,25; Σx² = 552,75; Σy² = 355,25</p>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Fórmula de Pearson</h4>
+      <span class="formula">r = [n·Σxy − Σx·Σy] / √[(n·Σx² − (Σx)²) · (n·Σy² − (Σy)²)]</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Substituindo</h4>
+      <span class="formula">r = [6·442,25 − 48,5·39,5] / √[(6·552,75 − 48,5²)·(6·355,25 − 39,5²)]</span>
+      <span class="formula">r = [2653,5 − 1915,75] / √[(3316,5 − 2352,25)·(2131,5 − 1560,25)]</span>
+      <span class="formula">r = 737,75 / √(964,25 × 571,25) = 737,75 / 742,21</span>
+    </div>
+
+    <div class="result">
+      <div class="result-label">Resultado</div>
+      <div class="result-value">r = <span>0,9940</span></div>
+      <div class="result-note">Correlação linear positiva muito forte — as duas técnicas concordam quase perfeitamente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section class="question">
+  <div class="q-number">Questão 02</div>
+  <h2 class="q-title">Regressão Linear: Peso × Perímetro Torácico</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Considerando os dados de peso corporal (PC, kg) e perímetro torácico (PT, cm) de ovinos mestiços machos, determine a <strong>equação de regressão linear</strong> y = a + bx, em que x é o PT e y é o PC.
+  </div>
+  <table class="data-table">
+    <tr><th>PT (x)</th><td>45</td><td>51</td><td>55</td><td>62</td><td>70</td><td>74</td></tr>
+    <tr><th>PC (y)</th><td>8</td><td>13</td><td>15</td><td>20</td><td>27</td><td>28</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Somatórios</h4>
+      <p>n = 6; Σx = 357; Σy = 111; Σxy = 7050; Σx² = 21871</p>
+      <p>x̄ = 59,5; ȳ = 18,5</p>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Coeficiente angular (b)</h4>
+      <span class="formula">b = [n·Σxy − Σx·Σy] / [n·Σx² − (Σx)²]</span>
+      <span class="formula">b = [6·7050 − 357·111] / [6·21871 − 357²]</span>
+      <span class="formula">b = [42300 − 39627] / [131226 − 127449] = 2673 / 3777</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Coeficiente linear (a)</h4>
+      <span class="formula">a = ȳ − b·x̄ = 18,5 − 0,7077 · 59,5 = −23,6084</span>
+    </div>
+
+    <div class="result">
+      <div class="result-label">Equação da reta</div>
+      <div class="result-value">y = <span>−23,6084 + 0,7077·x</span></div>
+      <div class="result-note">Para cada 1 cm de aumento no perímetro torácico, o peso corporal aumenta em média 0,71 kg.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q3 -->
+<section class="question">
+  <div class="q-number">Questão 03</div>
+  <h2 class="q-title">Sensibilidade e Valor Preditivo Negativo</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Em um estudo da técnica de sedimentação para diagnóstico de <em>Fasciola hepática</em> em bovinos, determine a <strong>sensibilidade</strong> e o <strong>valor preditivo negativo (VPN)</strong> do teste.
+  </div>
+  <table class="data-table">
+    <tr><th>Teste</th><th>Sim (doente)</th><th>Não (sadio)</th></tr>
+    <tr><th>Positivo</th><td>49 (VP)</td><td>13 (FP)</td></tr>
+    <tr><th>Negativo</th><td>8 (FN)</td><td>304 (VN)</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>Sensibilidade — capacidade de detectar doentes</h4>
+      <span class="formula">Sens = VP / (VP + FN) = 49 / (49 + 8) = 49 / 57</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>Valor Preditivo Negativo — probabilidade de o negativo ser realmente sadio</h4>
+      <span class="formula">VPN = VN / (VN + FN) = 304 / (304 + 8) = 304 / 312</span>
+    </div>
+
+    <div class="two-col">
+      <div class="result">
+        <div class="result-label">Sensibilidade</div>
+        <div class="result-value"><span>85,96%</span></div>
+      </div>
+      <div class="result">
+        <div class="result-label">VPN</div>
+        <div class="result-value"><span>97,44%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q4 -->
+<section class="question">
+  <div class="q-number">Questão 04</div>
+  <h2 class="q-title">Especificidade e Valor Preditivo Positivo</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Com os dados de diagnóstico de pitiose em equinos pelo ELISA, determine a <strong>especificidade</strong> e o <strong>valor preditivo positivo (VPP)</strong>.
+  </div>
+  <table class="data-table">
+    <tr><th>ELISA</th><th>Negativo</th><th>Positivo</th></tr>
+    <tr><th>Doente</th><td>7 (FN)</td><td>85 (VP)</td></tr>
+    <tr><th>Sadio</th><td>54 (VN)</td><td>5 (FP)</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>a) Especificidade — capacidade de identificar sadios</h4>
+      <span class="formula">Esp = VN / (VN + FP) = 54 / (54 + 5) = 54 / 59</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>b) Valor Preditivo Positivo — probabilidade de o positivo ser realmente doente</h4>
+      <span class="formula">VPP = VP / (VP + FP) = 85 / (85 + 5) = 85 / 90</span>
+    </div>
+
+    <div class="two-col">
+      <div class="result">
+        <div class="result-label">Especificidade</div>
+        <div class="result-value"><span>91,53%</span></div>
+      </div>
+      <div class="result">
+        <div class="result-label">VPP</div>
+        <div class="result-value"><span>94,44%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q5 -->
+<section class="question">
+  <div class="q-number">Questão 05</div>
+  <h2 class="q-title">Coeficiente Kappa de Cohen — ELISA × SAR (suínos)</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Considerando a tabela de contingência da comparação entre o teste ELISA e o SAR em soros não diluídos de suínos (antígeno: <em>Salmonella Typhimurium</em>), determine o <strong>coeficiente Kappa de Cohen</strong>.
+  </div>
+  <table class="data-table">
+    <tr><th rowspan="2">SAR</th><th colspan="2">ELISA</th><th rowspan="2">Total</th></tr>
+    <tr><th>Positivo</th><th>Negativo</th></tr>
+    <tr><th>Positivo</th><td>27 (a)</td><td>4 (b)</td><td>31</td></tr>
+    <tr><th>Negativo</th><td>2 (c)</td><td>25 (d)</td><td>27</td></tr>
+    <tr><th>Total</th><td>29</td><td>29</td><td>58</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Concordância observada (Po)</h4>
+      <span class="formula">Po = (a + d) / n = (27 + 25) / 58 = 0,8966</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Concordância esperada por acaso (Pe)</h4>
+      <span class="formula">Pe = [(a+b)(a+c) + (c+d)(b+d)] / n²</span>
+      <span class="formula">Pe = [(31·29) + (27·29)] / 58² = (899 + 783) / 3364 = 0,5000</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Kappa</h4>
+      <span class="formula">κ = (Po − Pe) / (1 − Pe) = (0,8966 − 0,5000) / (1 − 0,5000)</span>
+      <span class="formula">κ = 0,3966 / 0,5000</span>
+    </div>
+
+    <div class="result">
+      <div class="result-label">Resultado</div>
+      <div class="result-value">κ = <span>0,7931</span></div>
+      <div class="result-note">Concordância substancial (0,61 – 0,80) segundo Landis & Koch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q6 -->
+<section class="question">
+  <div class="q-number">Questão 06</div>
+  <h2 class="q-title">Coeficiente Kappa de Cohen — Macro × Micro IDGA</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Considerando os resultados de 447 soros caprinos submetidos à macro-imunodifusão (Macro-IDGA) e à micro-imunodifusão (Micro-IDGA) para pesquisa de anticorpos contra os Lentivírus de Pequenos Ruminantes (LVPR), determine o <strong>Kappa de Cohen</strong>.
+    <br><br><em>Observação: somando-se 57 + 9 + 6 + 296 obtemos 368 animais (o enunciado cita 447, mas usaremos os valores efetivos da tabela).</em>
+  </div>
+  <table class="data-table">
+    <tr><th rowspan="2">Micro-IDGA</th><th colspan="2">Macro-IDGA</th><th rowspan="2">Total</th></tr>
+    <tr><th>Positivo</th><th>Negativo</th></tr>
+    <tr><th>Positivo</th><td>57 (a)</td><td>9 (b)</td><td>66</td></tr>
+    <tr><th>Negativo</th><td>6 (c)</td><td>296 (d)</td><td>302</td></tr>
+    <tr><th>Total</th><td>63</td><td>305</td><td>368</td></tr>
+  </table>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Concordância observada</h4>
+      <span class="formula">Po = (57 + 296) / 368 = 353 / 368 = 0,9592</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Concordância esperada</h4>
+      <span class="formula">Pe = [(66·63) + (302·305)] / 368²</span>
+      <span class="formula">Pe = (4158 + 92110) / 135424 = 96268 / 135424 = 0,7109</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Kappa</h4>
+      <span class="formula">κ = (0,9592 − 0,7109) / (1 − 0,7109) = 0,2483 / 0,2891</span>
+    </div>
+
+    <div class="result">
+      <div class="result-label">Resultado</div>
+      <div class="result-value">κ = <span>0,8590</span></div>
+      <div class="result-note">Concordância quase perfeita (0,81 – 1,00) entre as duas técnicas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q7 -->
+<section class="question">
+  <div class="q-number">Questão 07</div>
+  <h2 class="q-title">Distribuição Binomial</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Sabe-se que uma doença controlada geneticamente ataca 15% da raça X. Numa amostra de n = 8 animais, qual é a <strong>probabilidade de termos exatamente 3 animais doentes</strong>?
+  </div>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Parâmetros</h4>
+      <p>n = 8; k = 3; p = 0,15; q = 1 − p = 0,85</p>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Fórmula da binomial</h4>
+      <span class="formula">P(X = k) = C(n,k) · p<sup>k</sup> · q<sup>n−k</sup></span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Cálculo</h4>
+      <span class="formula">C(8,3) = 8! / (3!·5!) = 56</span>
+      <span class="formula">P(X = 3) = 56 · (0,15)³ · (0,85)⁵</span>
+      <span class="formula">P(X = 3) = 56 · 0,003375 · 0,443705</span>
+    </div>
+
+    <div class="result">
+      <div class="result-label">Resultado</div>
+      <div class="result-value">P(X = 3) = <span>0,0839 ≈ 8,39%</span></div>
+      <div class="result-note">Há aproximadamente 8,4% de chance de se observar exatamente 3 animais doentes em 8.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q8 -->
+<section class="question">
+  <div class="q-number">Questão 08</div>
+  <h2 class="q-title">Distribuição Normal — Volume Globular em Gatos</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> A média do volume globular (VG) de gatos normais segue distribuição normal com média μ = 0,35 mL/mL e desvio padrão σ = 0,05 mL/mL.
+    <br><strong>(a)</strong> Qual a probabilidade de escolhermos gatos com VG <strong>acima</strong> de 0,42 mL/mL?
+    <br><strong>(b)</strong> Qual a probabilidade de escolhermos gatos com VG <strong>abaixo</strong> de 0,33 mL/mL?
+  </div>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>a) P(X &gt; 0,42)</h4>
+      <span class="formula">z = (x − μ) / σ = (0,42 − 0,35) / 0,05 = 1,40</span>
+      <span class="formula">P(Z &gt; 1,40) = 1 − Φ(1,40) = 1 − 0,9192 = 0,0808</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>b) P(X &lt; 0,33)</h4>
+      <span class="formula">z = (0,33 − 0,35) / 0,05 = −0,40</span>
+      <span class="formula">P(Z &lt; −0,40) = 1 − Φ(0,40) = 1 − 0,6554 = 0,3446</span>
+    </div>
+
+    <div class="two-col">
+      <div class="result">
+        <div class="result-label">a) P(X &gt; 0,42)</div>
+        <div class="result-value"><span>8,08%</span></div>
+      </div>
+      <div class="result">
+        <div class="result-label">b) P(X &lt; 0,33)</div>
+        <div class="result-value"><span>34,46%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q9 -->
+<section class="question">
+  <div class="q-number">Questão 09</div>
+  <h2 class="q-title">Tamanho de Amostra para Proporção</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> A inspeção de saúde pública de um município precisa estimar a proporção “p” de uma população bovina com certa anomalia infecciosa. <strong>Quantos animais</strong> devem ser examinados para 95% de confiança e erro máximo de 3%, sabendo que a amostra-piloto indicou prevalência aproximada de p = 0,13?
+  </div>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Parâmetros</h4>
+      <p>Z<sub>0,975</sub> = 1,96 ; p = 0,13 ; q = 0,87 ; e = 0,03</p>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Fórmula</h4>
+      <span class="formula">n = (Z² · p · q) / e²</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Cálculo</h4>
+      <span class="formula">n = (1,96² · 0,13 · 0,87) / 0,03²</span>
+      <span class="formula">n = (3,8416 · 0,1131) / 0,0009</span>
+      <span class="formula">n = 0,4345 / 0,0009 = 482,76</span>
+    </div>
+
+    <div class="result">
+      <div class="result-label">Tamanho mínimo da amostra</div>
+      <div class="result-value">n ≈ <span>483 animais</span></div>
+      <div class="result-note">Arredonda-se sempre para cima a fim de garantir o nível de confiança.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Q10 -->
+<section class="question">
+  <div class="q-number">Questão 10</div>
+  <h2 class="q-title">Tamanho de Amostra — AOL e EGC em Bovinos</h2>
+  <div class="q-statement">
+    <strong>Pergunta:</strong> Calcule o <strong>tamanho da amostra</strong> para determinar os parâmetros de carcaça de bovinos — Área de Olho de Lombo (AOL) e Espessura de Gordura de Cobertura (EGC) — sabendo que:
+    <br>• desvio padrão da AOL = 5 cm² ; erro = 1 cm²
+    <br>• desvio padrão da EGC = 0,03 mm ; erro = 0,01 mm
+    <br>• amostra-piloto de 20 animais → t = 2,0930
+    <br>• população total N = 850 animais
+  </div>
+
+  <div class="solution">
+    <div class="sol-label">Resolução</div>
+
+    <div class="sol-step">
+      <h4>1. Fórmulas</h4>
+      <span class="formula">n₀ = (t² · s²) / e²    (amostra para população infinita)</span>
+      <span class="formula">n = n₀ / [1 + (n₀ − 1)/N]    (correção para população finita)</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>2. Cálculo para AOL</h4>
+      <span class="formula">n₀ = (2,0930² · 5²) / 1² = 4,3806 · 25 = 109,52</span>
+      <span class="formula">n = 109,52 / [1 + (108,52/850)] = 109,52 / 1,1277 = 97,12</span>
+    </div>
+
+    <div class="sol-step">
+      <h4>3. Cálculo para EGC</h4>
+      <span class="formula">n₀ = (2,0930² · 0,03²) / 0,01² = 4,3806 · 9 = 39,43</span>
+      <span class="formula">n = 39,43 / [1 + (38,43/850)] = 39,43 / 1,0452 = 37,72</span>
+    </div>
+
+    <div class="two-col">
+      <div class="result">
+        <div class="result-label">AOL</div>
+        <div class="result-value">n ≈ <span>98 animais</span></div>
+      </div>
+      <div class="result">
+        <div class="result-label">EGC</div>
+        <div class="result-value">n ≈ <span>38 animais</span></div>
+      </div>
+    </div>
+    <p style="margin-top:16px; font-size:0.85rem; color:#6b6258; font-style:italic;">Recomenda-se adotar o maior valor entre as duas estimativas (n = 98) para atender simultaneamente os dois parâmetros.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Prova 01 · Bioestatística II · Resolução completa
+</footer>
+
+</body>
+</html>
